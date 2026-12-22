@@ -8,12 +8,12 @@ Centralizar tarefas da operação, permitindo criar, consultar, atualizar status
 ## Escopo inicial
 - Cadastro de tarefas com título, descrição e prioridade.
 - Listagem das tarefas cadastradas.
-- Atualização de status (A Fazer, Em Progresso e Concluída).
+- Atualização de status (A Fazer, Em Progresso e Concluído).
 - Exclusão de tarefas.
 - Validação dos campos e prioridades.
 
 ## Gestão ágil — Kanban
-O trabalho utiliza Kanban para visualizar o fluxo, limitar trabalho em andamento e acompanhar a entrega. As colunas propostas são **A Fazer (To Do)**, **Em Progresso (In Progress)** e **Concluído (Done)**. As atividades são acompanhadas pelas GitHub Issues e pelo GitHub Projects.
+O trabalho utiliza Kanban para visualizar o fluxo, limitar trabalho em andamento e acompanhar a entrega. As colunas propostas são **A Fazer**, **Em Progresso** e **Concluído**. As atividades são acompanhadas pelas GitHub Issues e pelo GitHub Projects.
 
 ## Tecnologias
 Python 3.11, Flask, HTML/CSS, Pytest e Flake8. O GitHub Actions executa testes e análise estática a cada push e pull request.
@@ -21,43 +21,43 @@ Python 3.11, Flask, HTML/CSS, Pytest e Flake8. O GitHub Actions executa testes e
 ## Executar localmente
 1. Instale Python 3.11 ou superior.
 2. Clone o repositório e entre na pasta:
-   ```bash
+   ~~~bash
    git clone https://github.com/AlissonGGR/techflow-task-manager.git
    cd techflow-task-manager
-   ```
+   ~~~
 3. Crie e ative um ambiente virtual:
-   ```bash
+   ~~~bash
    python -m venv .venv
    # Windows PowerShell
    .venv\Scripts\Activate.ps1
    # Linux/macOS
    source .venv/bin/activate
-   ```
+   ~~~
 4. Instale dependências:
-   ```bash
+   ~~~bash
    pip install -r requirements.txt
-   ```
+   ~~~
 5. Inicie a aplicação:
-   ```bash
+   ~~~bash
    python -m src.app
-   ```
+   ~~~
 6. Acesse http://127.0.0.1:5000.
 
 ## Testes e qualidade
 Execute:
-```bash
+~~~bash
 pytest -q
 flake8 src tests
-```
+~~~
 
 ## Gestão de mudanças — solicitação adicional
 Durante a execução simulou-se uma solicitação do cliente: **disponibilizar um filtro dinâmico para visualizar somente tarefas de prioridade Crítica**. A mudança foi incorporada após o escopo inicial porque a operação logística precisa identificar rapidamente atividades com maior impacto, reduzindo o risco de itens urgentes passarem despercebidos. A implementação possui teste automatizado específico e foi isolada em commits próprios para manter rastreabilidade.
 
 ## Estrutura
-- `src/`: aplicação Flask e interface.
-- `tests/`: testes automatizados.
-- `docs/`: documentação e diagramas.
-- `.github/workflows/`: integração contínua.
+- src/: aplicação Flask e interface.
+- tests/: testes automatizados.
+- docs/: documentação e diagramas.
+- .github/workflows/: integração contínua.
 
 ## Modelagem
 Os diagramas de casos de uso e de classes estão em [docs/uml.md](docs/uml.md).
