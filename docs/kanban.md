@@ -7,7 +7,7 @@ Colunas obrigatórias:
 
 ## Backlog de cards (10)
 
-| # | Card | Coluna sugerida |
+| # | Card | Status |
 |---|---|---|
 | 1 | Definir requisitos e escopo inicial | Concluído |
 | 2 | Criar estrutura do repositório | Concluído |
@@ -17,7 +17,9 @@ Colunas obrigatórias:
 | 6 | Criar testes automatizados Pytest | Concluído |
 | 7 | Configurar Flake8 e CI GitHub Actions | Concluído |
 | 8 | Solicitação adicional: filtro dinâmico de prioridade Crítica | Concluído |
-| 9 | Revisar documentação e diagramas UML | Em Progresso |
+| 9 | Revisar documentação e diagramas UML | Concluído |
 | 10 | Gravar apresentação Pitch e anexar evidências | A Fazer |
 
-Para o quadro visual do GitHub Projects, crie um projeto vinculado ao repositório e configure um campo Status com as opções acima. As Issues do repositório podem ser adicionadas como cards.
+[Quadro Kanban no GitHub Projects](https://github.com/users/AlissonGGR/projects/3/views/1)
+
+[Issues do projeto](https://github.com/AlissonGGR/techflow-task-manager/issues)
