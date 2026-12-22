@@ -13,12 +13,10 @@ def test_create_task_and_list(client):
     assert len(listing.json) == 1
 
 
-
 def test_title_is_required(client):
     response = client.post("/tasks", json={"title": " ", "priority": "Baixa"})
     assert response.status_code == 400
     assert "obrigatório" in response.json["error"]
-
 
 
 def test_invalid_priority_is_rejected(client):
@@ -27,7 +25,6 @@ def test_invalid_priority_is_rejected(client):
         "priority": "Urgente",
     })
     assert response.status_code == 400
-
 
 
 def test_update_status(client):
@@ -41,7 +38,6 @@ def test_update_status(client):
     assert response.json["status"] == "Em Progresso"
 
 
-
 def test_update_rejects_unknown_status_and_missing_task(client):
     invalid = client.post("/tasks/99/status", json={"status": "Pausada"})
     assert invalid.status_code == 404
@@ -51,7 +47,6 @@ def test_update_rejects_unknown_status_and_missing_task(client):
         json={"status": "Pausada"},
     )
     assert bad_status.status_code == 400
-
 
 
 def test_delete_task(client):
