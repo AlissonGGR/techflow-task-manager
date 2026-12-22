@@ -4,8 +4,8 @@
 
 ~~~mermaid
 flowchart LR
-    OP@{ shape: actor, label: "Operador Logístico" }
-    GO@{ shape: actor, label: "Gestor de Operações" }
+    OP["«ator»<br/>Operador Logístico"]
+    GO["«ator»<br/>Gestor de Operações"]
 
     UC1(["Cadastrar Tarefa"])
     UC2(["Listar Tarefas"])
