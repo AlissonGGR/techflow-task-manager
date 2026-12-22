@@ -1,9 +1,9 @@
 # Quadro Kanban — TechFlow Task Manager
 
 Colunas obrigatórias:
-- **A Fazer (To Do):** itens ainda não iniciados.
-- **Em Progresso (In Progress):** itens em desenvolvimento ou validação.
-- **Concluído (Done):** itens entregues e verificados.
+- **A Fazer:** itens ainda não iniciados.
+- **Em Progresso:** itens em desenvolvimento ou validação.
+- **Concluído:** itens entregues e verificados.
 
 ## Backlog de cards (10)
 
