@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TechFlow | Gestão de tarefas</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <p class="eyebrow">TECHFLOW SOLUTIONS · OPERAÇÕES</p>
+      <h1>Task Manager</h1>
+      <p class="subtitle">Acompanhe o fluxo de trabalho da operação logística.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Nova tarefa</h2>
+      <form action="{{ url_for('create_task') }}" method="post" class="task-form">
+        <label>Título
+          <input name="title" maxlength="120" required placeholder="Ex.: Conferir carga do pedido 204">
+        </label>
+        <label>Descrição
+          <textarea name="description" rows="2" placeholder="Detalhes da atividade"></textarea>
+        </label>
+        <label>Prioridade
+          <select name="priority">
+            {% for priority in priorities %}
+            <option value="{{ priority }}">{{ priority }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <button type="submit">Adicionar tarefa</button>
+      </form>
+    </section>
+
+    <section class="toolbar">
+      <div>
+        <h2>Quadro de tarefas</h2>
+        <p class="muted">{{ tasks|length }} tarefa(s) exibida(s)</p>
+      </div>
+      <a class="filter {{ 'active' if critical_only else '' }}"
+         href="{{ url_for('index', critical='0' if critical_only else '1') }}">
+        {{ 'Mostrar todas' if critical_only else 'Filtrar críticas' }}
+      </a>
+    </section>
+
+    <section class="task-list">
+      {% for task in tasks %}
+      <article class="task-card">
+        <div class="task-heading">
+          <h3>{{ task.title }}</h3>
+          <span class="priority priority-{{ task.priority|lower|replace('í', 'i')|replace('é', 'e') }}">{{ task.priority }}</span>
+        </div>
+        {% if task.description %}<p>{{ task.description }}</p>{% endif %}
+        <div class="task-actions">
+          <form action="{{ url_for('update_status', task_id=task.id) }}" method="post">
+            <label class="sr-only" for="status-{{ task.id }}">Status</label>
+            <select id="status-{{ task.id }}" name="status" onchange="this.form.submit()">
+              {% for status in statuses %}
+              <option value="{{ status }}" {{ 'selected' if status == task.status else '' }}>{{ status }}</option>
+              {% endfor %}
+            </select>
+          </form>
+          <form action="{{ url_for('delete_task', task_id=task.id) }}" method="post">
+            <button class="danger" type="submit">Excluir</button>
+          </form>
+        </div>
+      </article>
+      {% else %}
+      <div class="empty">Nenhuma tarefa encontrada para este filtro.</div>
+      {% endfor %}
+    </section>
+    <footer>Projeto acadêmico UniFECAF · TechFlow Solutions</footer>
+  </main>
+</body>
+</html>
