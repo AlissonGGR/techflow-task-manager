@@ -50,7 +50,8 @@ def create_app(test_config=None):
 
     @app.post("/tasks")
     def create_task():
-        data, error = validate_task(request.form)
+        payload = request.get_json(silent=True) or request.form
+        data, error = validate_task(payload)
         if error:
             if request.is_json:
                 return jsonify({"error": error}), 400
