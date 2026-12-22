@@ -3,6 +3,8 @@ from itertools import count
 
 from flask import Flask, jsonify, redirect, render_template, request, url_for
 
+from src.critical_filter import filter_critical_tasks
+
 PRIORITIES = ("Baixa", "Média", "Alta", "Crítica")
 STATUSES = ("A Fazer", "Em Progresso", "Concluída")
 
@@ -37,9 +39,7 @@ def create_app(test_config=None):
         critical_only = request.args.get("critical") == "1"
         visible_tasks = tasks
         if critical_only:
-            visible_tasks = [
-                task for task in tasks if task["priority"] == "Crítica"
-            ]
+            visible_tasks = filter_critical_tasks(tasks)
         return render_template(
             "index.html",
             tasks=visible_tasks,
