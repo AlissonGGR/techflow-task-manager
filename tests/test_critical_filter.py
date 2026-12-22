@@ -2,6 +2,7 @@
 from src.critical_filter import filter_critical_tasks
 
 
+
 def test_filter_returns_only_critical_tasks():
     tasks = [
         {"id": 1, "title": "A", "priority": "Baixa"},
@@ -13,8 +14,10 @@ def test_filter_returns_only_critical_tasks():
     assert [task["id"] for task in result] == [2, 4]
 
 
+
 def test_filter_returns_empty_list_when_no_critical_tasks():
     assert filter_critical_tasks([{"priority": "Alta"}]) == []
+
 
 def test_critical_filter_is_applied_in_web_interface(client):
     client.post("/tasks", json={"title": "Normal", "priority": "Baixa"})
